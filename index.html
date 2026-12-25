@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAASI NET CENTRE - ALL PDF</title>
+<style>
+body{font-family:Arial;background:#f2f4f8;margin:0;padding:20px}
+header{background:#173b68;color:white;text-align:center;padding:25px;border-radius:12px}
+.container{max-width:650px;margin:25px auto}
+.pdf{background:white;padding:16px;margin:12px 0;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+a{background:#1769aa;color:white;padding:10px;text-decoration:none;border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+<h1>RAASI NET CENTRE</h1>
+<p>ALL PDF DOWNLOAD</p>
+</header>
+<div class="container">
+<h2>Available PDF Files</h2>
+<div id="files">Loading...</div>
+</div>
+<script>
+fetch("https://api.github.com/repos/jayarajoffxl-ship-it/All-pdf/contents/")
+.then(r=>r.json())
+.then(files=>{
+const area=document.getElementById("files");
+area.innerHTML="";
+const pdfs=files.filter(f=>f.type==="file" && f.name.toLowerCase().endsWith(".pdf"));
+if(!pdfs.length){area.textContent="No PDF files available";return;}
+pdfs.forEach(f=>{
+const item=document.createElement("div");
+item.className="pdf";
+const name=document.createElement("span");
+name.textContent="📄 "+f.name;
+const link=document.createElement("a");
+link.href=f.download_url;
+link.textContent="Download";
+item.append(name,link);
+area.append(item);
+});
+})
+.catch(()=>document.getElementById("files").textContent="Unable to load files");
+</script>
+</body>
+</html>
